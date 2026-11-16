@@ -147,6 +147,12 @@ The `src/landshift/analysis` folder contains Jupyter notebooks. The notebooks sh
    ```
 
 ## Start the application
+1. Go to the application deployment on Streamlit
+   ```bash
+   https://landshift.streamlit.app/transition_analysis
+   ```
+
+   OR
 
 1. Go to the application folder:
 
