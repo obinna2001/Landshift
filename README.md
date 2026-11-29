@@ -115,6 +115,8 @@ The `src/landshift/analysis` folder contains Jupyter notebooks. The notebooks sh
 
 ```text
 .
+├── Dockerfile
+├── .dockerignore
 ├── pyproject.toml
 ├── uv.lock
 ├── src/
@@ -135,6 +137,7 @@ The `src/landshift/analysis` folder contains Jupyter notebooks. The notebooks sh
 
 - Python 3.13 or later
 - [uv](https://docs.astral.sh/uv/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (only to run the application with Docker)
 
 ## Installation
 
@@ -169,6 +172,36 @@ The `src/landshift/analysis` folder contains Jupyter notebooks. The notebooks sh
 3. Open the URL that Streamlit shows in the terminal.
 
 Start the application from the `src/landshift` folder. Streamlit reads the `.streamlit/config.toml` file from the current folder.
+
+## Run the application with Docker
+
+You can also run the application in a Docker container. You do not need Python or uv on your computer for this method.
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. Wait until Docker Desktop shows that the engine is running.
+2. Go to the repository root folder.
+3. Build the image:
+
+   ```bash
+   docker build -t landshift .
+   ```
+
+4. Start the container:
+
+   ```bash
+   docker run --rm --name landshift -p 8501:8501 landshift
+   ```
+
+5. Open http://localhost:8501 in your browser.
+
+The `-p 8501:8501` option connects port 8501 on your computer to port 8501 in the container. If you do not use this option, the application cannot be opened in the browser.
+
+To stop the application, press `Ctrl+C` in the terminal, or run this command in a different terminal:
+
+```bash
+docker stop landshift
+```
+
+If port 8501 is already in use on your computer, use a different port on the left side of `-p`. For example, `-p 8502:8501`. Then open http://localhost:8502.
 
 ## Run the tests
 
